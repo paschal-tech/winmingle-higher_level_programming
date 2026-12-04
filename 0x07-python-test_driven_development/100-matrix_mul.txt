@@ -1,0 +1,59 @@
+The ``100-matrix_mul`` module
+=============================
+
+Using ``matrix_mul``
+------------------
+
+Importing the function:
+
+    >>> matrix_mul = __import__('100-matrix_mul').matrix_mul
+
+Standard matrix multiplication and non-square products:
+
+    >>> matrix_mul([[1, 2], [3, 4]], [[1, 2], [3, 4]])
+    [[7, 10], [15, 22]]
+    >>> matrix_mul([[1, 2]], [[3, 4], [5, 6]])
+    [[13, 16]]
+
+Float values and negative numbers:
+
+    >>> matrix_mul([[1.5, -2.0], [0.5, 4.0]], [[2.0, 1.0], [-1.0, 3.0]])
+    [[5.0, -4.5], [-3.0, 12.5]]
+
+Invalid types, empty matrices, and non-list-of-lists:
+
+    >>> matrix_mul("not a list", [[1, 2]])
+    Traceback (most recent call last):
+        ...
+    TypeError: m_a must be a list
+    >>> matrix_mul([[1, 2]], "not a list")
+    Traceback (most recent call last):
+        ...
+    TypeError: m_b must be a list
+    >>> matrix_mul([1, 2], [[1, 2]])
+    Traceback (most recent call last):
+        ...
+    TypeError: m_a must be a list of lists
+    >>> matrix_mul([], [[1, 2]])
+    Traceback (most recent call last):
+        ...
+    ValueError: m_a can't be empty
+    >>> matrix_mul([[1, 2]], [[]])
+    Traceback (most recent call last):
+        ...
+    ValueError: m_b can't be empty
+
+Non-numeric elements, non-rectangular rows, and incompatible dimensions:
+
+    >>> matrix_mul([[1, "2"]], [[3], [4]])
+    Traceback (most recent call last):
+        ...
+    TypeError: m_a should contain only integers or floats
+    >>> matrix_mul([[1, 2, 3], [4, 5]], [[1, 2], [3, 4], [5, 6]])
+    Traceback (most recent call last):
+        ...
+    TypeError: each row of m_a must be of the same size
+    >>> matrix_mul([[1, 2, 3], [4, 5, 6]], [[1, 2], [3, 4]])
+    Traceback (most recent call last):
+        ...
+    ValueError: m_a and m_b can't be multiplied
